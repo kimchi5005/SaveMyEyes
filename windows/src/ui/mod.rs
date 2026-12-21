@@ -88,7 +88,7 @@ pub fn create_window(config: Arc<Mutex<AppConfig>>) -> HWND {
         let win_w = wr.right - wr.left;
         let win_h = wr.bottom - wr.top;
 
-        let title = wide("SaveMyEyes by KraftPixel");
+        let title = wide("SaveMyEyes Modified by kimchi");
 
         let hwnd = CreateWindowExW(
             WINDOW_EX_STYLE::default(),
