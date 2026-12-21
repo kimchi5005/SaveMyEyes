@@ -26,54 +26,8 @@ jobs:
           name: windows-exe
           path: target/release/savemyeyes.exe
 
-  build-macos:
-    permissions:
-      contents: write
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - target: aarch64-apple-darwin
-            arch: arm64
-          - target: x86_64-apple-darwin
-            arch: x86_64
-    runs-on: macos-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Install Rust stable
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: ${{ matrix.target }}
-
-      - name: Build macOS (${{ matrix.arch }})
-        run: cargo build --release -p savemyeyes-macos --target ${{ matrix.target }}
-
-      - name: Create .app bundle
-        run: |
-          APP_DIR="SaveMyEyes.app/Contents/MacOS"
-          RES_DIR="SaveMyEyes.app/Contents/Resources"
-          mkdir -p "$APP_DIR" "$RES_DIR"
-          cp "target/${{ matrix.target }}/release/savemyeyes" "$APP_DIR/savemyeyes"
-          cp macos/Info.plist "SaveMyEyes.app/Contents/Info.plist"
-          if [ -f macos/AppIcon.icns ]; then
-            cp macos/AppIcon.icns "$RES_DIR/AppIcon.icns"
-          fi
-
-      - name: Create DMG
-        run: |
-          DMG_NAME="SaveMyEyes-macOS-${{ matrix.arch }}.dmg"
-          hdiutil create -volname "SaveMyEyes" -srcfolder SaveMyEyes.app -ov -format UDZO "$DMG_NAME"
-
-      - name: Upload macOS artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: macos-dmg-${{ matrix.arch }}
-          path: SaveMyEyes-macOS-${{ matrix.arch }}.dmg
-
   release:
-    needs: [build-windows, build-macos]
+    needs: [build-windows]
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -89,7 +43,5 @@ jobs:
         with:
           files: |
             artifacts/windows-exe/savemyeyes.exe
-            artifacts/macos-dmg-arm64/SaveMyEyes-macOS-arm64.dmg
-            artifacts/macos-dmg-x86_64/SaveMyEyes-macOS-x86_64.dmg
           draft: true
           prerelease: false
