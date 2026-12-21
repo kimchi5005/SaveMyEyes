@@ -311,9 +311,9 @@ unsafe extern "system" fn wnd_proc(
                 show_toast(
                     hwnd,
                     if enabled {
-                        "Dimmer enabled"
+                        "調光を有効にしました"
                     } else {
-                        "Dimmer disabled"
+                        "調光を無効にしました"
                     },
                 );
                 invalidate(hwnd);
@@ -336,7 +336,7 @@ unsafe extern "system" fn wnd_proc(
                         cfg.launch_on_login = enabled;
                         config::save_config(&cfg);
                     }
-                    show_toast(hwnd, "Autostart setting saved");
+                    show_toast(hwnd, "自動起動設定を保存しました");
                     invalidate(hwnd);
                     return LRESULT(0);
                 }
@@ -392,7 +392,7 @@ unsafe extern "system" fn wnd_proc(
                     && !state.ui.check_update_btn.disabled
                 {
                     state.ui.check_update_btn.disabled = true;
-                    state.ui.update_status_text = "Checking...".into();
+                    state.ui.update_status_text = "確認中…".into();
                     invalidate(hwnd);
 
                     // Run the manual update check in a background thread.
@@ -413,14 +413,14 @@ unsafe extern "system" fn wnd_proc(
                             post_update_result(
                                 hwnd_val,
                                 0,
-                                "You're on the latest version.".into(),
+                                "最新のバージョンを使用中です。".into(),
                             );
                         }
                         updater::UpdateResult::Error(_) => {
                             post_update_result(
                                 hwnd_val,
                                 2,
-                                "Could not check for updates.".into(),
+                                "更新を確認できませんでした。".into(),
                             );
                         }
                     });
@@ -466,7 +466,7 @@ unsafe extern "system" fn wnd_proc(
                             overlay::show_overlay(cfg.opacity, false);
                         }
                     }
-                    show_toast(hwnd, "Opacity updated");
+                    show_toast(hwnd, "明るさを変更しました。");
                     invalidate(hwnd);
                 }
 
@@ -599,9 +599,9 @@ unsafe extern "system" fn wnd_proc(
                     state.ui.update_status_text = status;
                 }
                 match wparam.0 {
-                    0 => show_toast(hwnd, "No updates available"),
-                    1 => show_toast(hwnd, "Update available!"),
-                    2 => show_toast(hwnd, "Update check failed"),
+                    0 => show_toast(hwnd, "アップデートはありません！"),
+                    1 => show_toast(hwnd, "更新が利用可能です！"),
+                    2 => show_toast(hwnd, "更新の確認に失敗しました。"),
                     _ => {}
                 }
                 invalidate(hwnd);

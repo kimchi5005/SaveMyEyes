@@ -272,7 +272,7 @@ fn draw_header(hdc: HDC, y: i32, state: &mut UiState, fonts: &Fonts) -> i32 {
 
 fn draw_tab_bar(hdc: HDC, y: i32, state: &mut UiState, fonts: &Fonts) -> i32 {
     let x = PADDING;
-    let tab_names = ["Dimmer", "Settings", "Shortcuts"];
+    let tab_names = ["輝度", "設定", "ショートカット"];
     let bar_rect = RECT {
         left: x,
         top: y,
@@ -455,7 +455,7 @@ fn draw_dimmer_tab(hdc: HDC, y: i32, state: &mut UiState, fonts: &Fonts) {
 
         draw_text_simple(
             hdc,
-            "Dimmer Enabled",
+            "リアルタイム調光",
             inner_x,
             card2_top + 10,
             CLR_FOREGROUND,
@@ -463,7 +463,7 @@ fn draw_dimmer_tab(hdc: HDC, y: i32, state: &mut UiState, fonts: &Fonts) {
         );
         draw_text_simple(
             hdc,
-            "Apply dimming overlay to screens",
+            "スライダーを動かしているときにも画面を暗くする",
             inner_x,
             card2_top + 28,
             CLR_MUTED_FG,
@@ -497,7 +497,7 @@ fn draw_dimmer_tab_single(hdc: HDC, y: i32, state: &mut UiState, fonts: &Fonts) 
 
     draw_text_simple(
         hdc,
-        "Dimming Level",
+        "暗さ",
         inner_x,
         card1_top + 14,
         CLR_FOREGROUND,
@@ -593,7 +593,7 @@ fn draw_dimmer_tab_single(hdc: HDC, y: i32, state: &mut UiState, fonts: &Fonts) 
 
     draw_text_simple(
         hdc,
-        "Dimmer Enabled",
+        "調光を有効にする",
         inner_x,
         card2_top + 10,
         CLR_FOREGROUND,
@@ -601,7 +601,7 @@ fn draw_dimmer_tab_single(hdc: HDC, y: i32, state: &mut UiState, fonts: &Fonts) 
     );
     draw_text_simple(
         hdc,
-        "Apply dimming overlay to screen",
+        "バグがあります 修正中です",
         inner_x,
         card2_top + 28,
         CLR_MUTED_FG,
@@ -631,7 +631,7 @@ fn draw_settings_tab(hdc: HDC, y: i32, state: &mut UiState, fonts: &Fonts) {
 
     draw_text_simple(
         hdc,
-        "General",
+        "一般",
         inner_x,
         card1_top + 12,
         CLR_FOREGROUND,
@@ -639,7 +639,7 @@ fn draw_settings_tab(hdc: HDC, y: i32, state: &mut UiState, fonts: &Fonts) {
     );
     draw_text_simple(
         hdc,
-        "Start on Login",
+        "自動起動",
         inner_x,
         card1_top + 36,
         CLR_FOREGROUND,
@@ -647,7 +647,7 @@ fn draw_settings_tab(hdc: HDC, y: i32, state: &mut UiState, fonts: &Fonts) {
     );
     draw_text_simple(
         hdc,
-        "Launch automatically at startup",
+        "windows起動時に自動的に起動する",
         inner_x,
         card1_top + 52,
         CLR_MUTED_FG,
@@ -673,7 +673,7 @@ fn draw_settings_tab(hdc: HDC, y: i32, state: &mut UiState, fonts: &Fonts) {
 
     draw_text_simple(
         hdc,
-        "Multi-Monitor Brightness",
+        "モニターごとの輝度設定",
         inner_x,
         div1_y + 8,
         CLR_FOREGROUND,
@@ -681,7 +681,7 @@ fn draw_settings_tab(hdc: HDC, y: i32, state: &mut UiState, fonts: &Fonts) {
     );
     draw_text_simple(
         hdc,
-        "Independent dimming per monitor",
+        "モニターごとの独立した輝度調整を有効にする",
         inner_x,
         div1_y + 24,
         CLR_MUTED_FG,
@@ -706,7 +706,7 @@ fn draw_settings_tab(hdc: HDC, y: i32, state: &mut UiState, fonts: &Fonts) {
 
     draw_text_simple(
         hdc,
-        "Updates",
+        "version",
         inner_x,
         card2_top + 12,
         CLR_FOREGROUND,
@@ -725,7 +725,7 @@ fn draw_settings_tab(hdc: HDC, y: i32, state: &mut UiState, fonts: &Fonts) {
     );
     draw_text_simple(
         hdc,
-        "Check for Updates",
+        "更新を確認",
         inner_x,
         card2_top + 40,
         CLR_FOREGROUND,
@@ -800,7 +800,7 @@ fn draw_shortcuts_tab(hdc: HDC, y: i32, state: &mut UiState, fonts: &Fonts) {
         fonts.small_bold,
     );
 
-    let labels = ["Toggle Dimmer", "Increase Dimming", "Decrease Dimming"];
+    let labels = ["調光のオンオフ", "輝度を上げる", "輝度を下げる"];
     let keys = state.shortcut_texts.clone();
 
     for (i, (label, key)) in labels.iter().zip(keys.iter()).enumerate() {
@@ -828,7 +828,7 @@ fn draw_shortcuts_tab(hdc: HDC, y: i32, state: &mut UiState, fonts: &Fonts) {
         );
     }
 
-    let hint = "Press a key combo while focused on a shortcut to change it.";
+    let hint = "ショートカットにカーソルを合わせた状態でキーの組み合わせを押すと、そのショートカットを変更できます。";
     let (hw, _) = measure_text(hdc, hint, fonts.xxs);
     let hint_x = PADDING + (CONTENT_WIDTH - hw) / 2;
     draw_text_simple(hdc, hint, hint_x, card.bottom + 8, CLR_MUTED_FG, fonts.xxs);
