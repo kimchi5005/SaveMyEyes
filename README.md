@@ -1,13 +1,13 @@
 # SaveMyEyes
 
 <p align="center">
-  <strong>An open-source screen dimmer by <a href="https://kraftpixel.com">KraftPixel</a></strong>
+  <strong>An open-source screen dimmer originally created by <a href="https://kraftpixel.com">KraftPixel</a></strong>
 </p>
 
 A lightweight Windows desktop utility that reduces screen luminance via a software overlay for visual comfort. The overlay is automatically hidden from screenshots and screen recordings.
 
 <p align="center">
-  <a href="https://github.com/KDSPL/SaveMyEyes/releases/latest">
+  <a href="https://github.com/kimchi5005/SaveMyEyes/releases/latest">
     <img alt="Download for Windows" src="https://img.shields.io/badge/Download-Windows-2ea44f?style=for-the-badge&logo=windows&logoColor=white" />
   </a>
 </p>
@@ -35,7 +35,8 @@ A lightweight Windows desktop utility that reduces screen luminance via a softwa
 ## Installation
 
 ### Windows
-Download the latest `.exe` from the [Releases](https://github.com/KDSPL/SaveMyEyes/releases) page. The `.exe` is portable — no installation required.
+
+Download the latest `.exe` from the [Releases](https://github.com/kimchi5005/SaveMyEyes/releases) page. The `.exe` is portable — no installation required.
 
 ## Screenshots
 
@@ -43,11 +44,11 @@ Download the latest `.exe` from the [Releases](https://github.com/KDSPL/SaveMyEy
 
   ![Dimmer Tab](windows/src/assets/screenshot-dimmer.png)
 
-- Settings tab: 
+- Settings tab:
 
   ![Settings Tab](windows/src/assets/screenshot-settings.png)
 
-- Shortcuts tab: 
+- Shortcuts tab:
 
   ![Shortcuts Tab](windows/src/assets/screenshot-shortcuts.png)
 
@@ -58,13 +59,13 @@ Download the latest `.exe` from the [Releases](https://github.com/KDSPL/SaveMyEy
 
 ## Configuration
 
-Settings are stored as JSON and shared across features:
+Settings are stored as JSON:
 
 | Platform | Path |
 |----------|------|
 | Windows | `%AppData%\SaveMyEyes\config.json` |
 
-Persisted settings include: opacity level, enabled state, autostart preference, multi-monitor brightness per display name, and auto-update preference.
+Persisted settings include: opacity level, enabled state, autostart preference, and multi-monitor brightness per display name.
 
 ## License
 
@@ -79,4 +80,6 @@ SaveMyEyes is built with these amazing open-source projects:
 
 ## Credits
 
-Built with ❤️ by [KraftPixel](https://kraftpixel.com)
+Originally created by [KraftPixel](https://kraftpixel.com).
+
+Modified and maintained by [kimchi](https://kimchi64.dev).
